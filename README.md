@@ -1,29 +1,31 @@
 # Sensor Monitoring System
 
-Simulare in C++17 a unui sistem cu mai multi senzori. Genereaza citiri cu zgomot aleator si detecteaza cand valorile ies din limite.
+*[Română](README.ro.md)*
 
-## Senzorii simulati
+C++17 simulation of a multi-sensor monitoring system that generates noisy readings and triggers threshold-based fault detection.
 
-| Senzor | Valoare normala | Alerta daca |
+## Simulated Sensors
+
+| Sensor | Nominal Value | Alert Condition |
 |---|---|---|
-| MCU temperature | 70 C | < 20 sau > 95 |
-| Power stage temp | 85 C | < 25 sau > 110 |
-| Coolant pressure | 1013 hPa | < 950 sau > 1080 |
-| VCC 3.3V | 3.3 V | < 3.0 sau > 3.6 |
+| MCU temperature | 70 °C | `< 20` or `> 95` |
+| Power stage temp | 85 °C | `< 25` or `> 110` |
+| Coolant pressure | 1013 hPa | `< 950` or `> 1080` |
+| VCC 3.3V | 3.3 V | `< 3.0` or `> 3.6` |
 
-Programul ruleaza 50 timesteps, logheaza fiecare citire si raporteaza alertele.
+The program runs for 50 timesteps, logs every reading, and reports threshold alerts.
 
-## Design OOP
+## OOP Design
 
-- `Sensor` clasa abstracta cu `read()` si `getUnit()`
-- `TemperatureSensor`, `PressureSensor`, `VoltageMonitor` derivate
-- `DataLogger` tine istoricul citirilor
-- `AlertSystem` tine evidenta defectelor
-- `SensorNetwork` contine totul, ruleaza simularea
+- `Sensor`: abstract base class declaring `read()` and `getUnit()`
+- `TemperatureSensor`, `PressureSensor`, `VoltageMonitor`: derived sensor classes
+- `DataLogger`: stores reading history and computes statistics
+- `AlertSystem`: tracks threshold violations and fault alerts
+- `SensorNetwork`: composes sensors, logger, and alert system to run the simulation
 
-## Build & run
+## Build & Run
 
-```
+```bash
 mkdir build
 cd build
 cmake ..
@@ -31,10 +33,10 @@ cmake --build .
 ./SensorMonitoring
 ```
 
-Sau direct in CLion.
+Or open and run directly in CLion.
 
 ## Output
 
 ![Output](screenshots/sensor_output.png)
 
-Statistici dupa 50 timesteps si lista alertelor detectate.
+Summary statistics after 50 timesteps and list of detected alerts.
